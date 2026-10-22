@@ -54,6 +54,7 @@ with lib;
         thunar
         kdePackages.kcalc
         alacritty
+        (pkgs.writeShellScriptBin "kitty" ''exec "${pkgs.alacritty}/bin/alacritty" "$@"'')
 
         webcord
         discord-canary

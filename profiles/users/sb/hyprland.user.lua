@@ -8,8 +8,8 @@ local menu = "wofi --show drun"
 
 hl.monitor({ output = "eDP-1", disabled = true })
 hl.monitor({ output = "Unknown-1", disabled = true })
-hl.monitor({ output = "DP-1", mode = "1920x1080@60", position = "0x0", scale = 1, bitdepth = 8 })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@75", position = "0x1080", scale = 1, bitdepth = 8 })
+hl.monitor({ output = "DP-1", mode = "1920x1080@60", position = "0x0", scale = 1, bitdepth = 8 })
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -136,35 +136,53 @@ hl.bind(
 	"SHIFT + Print",
 	hl.dsp.exec_cmd('grim -g "$(slurp -w 0 -o)" "' .. home .. '/Screenshots/$(date +%y-%m-%d-%H-%M-%S).png"')
 )
-hl.bind("CTRL + Print", hl.dsp.exec_cmd('grim -g "$(slurp -w 0 -o)" | wl-copy'))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd('grim -g "$(slurp -w 0 -o)" - | wl-copy'))
+hl.bind("SUPER + Pause", hl.dsp.exec_cmd(home .. "/.config/scripts/tablet-lock.sh"))
 
 hl.bind("SUPER + Q", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + F", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu))
-hl.bind("SUPER + space", hl.dsp.exec_cmd(home .. "/.config/eww/scripts/toggle-control-center.sh"))
 
 hl.bind("SUPER + C", hl.dsp.window.close())
 hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + J", hl.dsp.layout("rotatesplit 90"))
-hl.bind("SUPER + P", hl.dsp.exec_cmd(home .. "/.config/eww/scripts/display-select.sh toggle"))
-hl.bind("SUPER + ALT + P", hl.dsp.window.pseudo())
+hl.bind("SUPER + P", hl.dsp.window.pseudo())
 hl.bind("SUPER + G", hl.dsp.group.toggle())
 hl.bind("SUPER + H", hl.dsp.group.lock_active("toggle"))
 hl.bind("ALT + Tab", hl.dsp.group.next())
-hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "previous_per_monitor" }))
-hl.bind("SUPER + grave", hl.dsp.focus({ workspace = "previous_per_monitor" }))
 hl.bind("SHIFT + F11", hl.dsp.window.fullscreen())
 
 -- Workspace binds
+local function is_active_workspace(ws)
+	local current = hl.get_active_workspace()
+	return current and (current.name == ws or tostring(current.id) == ws)
+end
+
 for i = 0, 9 do
 	local key = tostring(i)
-	local ws = (i == 0) and "name:0" or tostring(i)
-	hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = ws }))
-	hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
+	local ws = (i == 0) and "10" or tostring(i)
+
+	hl.bind("SUPER + " .. key, function()
+		if is_active_workspace(ws) then
+			return
+		end
+		hl.dispatch(hl.dsp.focus({ workspace = ws }))
+	end)
+
+	hl.bind("SUPER + SHIFT + " .. key, function()
+		if is_active_workspace(ws) then
+			return
+		end
+		hl.dispatch(hl.dsp.window.move({ workspace = ws }))
+	end)
+
 	hl.bind("SUPER + CTRL + " .. key, function()
+		if is_active_workspace(ws) then
+			return
+		end
 		hl.dispatch(hl.dsp.workspace.move({ workspace = ws, monitor = "current" }))
-    hl.dispatch(hl.dsp.focus({ workspace = ws }))
+		hl.dispatch(hl.dsp.focus({ workspace = ws }))
 	end)
 end
 
@@ -193,14 +211,14 @@ hl.window_rule({
 
 hl.window_rule({
 	name = "discord-workspace",
-	match = { class = "discord" },
+	match = { class = "discord(-[a-z]*)?" },
 	workspace = "4",
 })
 
 hl.window_rule({
 	name = "discord-opacity",
-	match = { class = "discord" },
-	opacity = "1.0 0.9",
+	match = { class = "discord(-[a-z]*)?" },
+	opacity = "1.0 0.7",
 })
 
 hl.window_rule({
