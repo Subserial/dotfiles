@@ -124,10 +124,10 @@ hl.bind("SUPER + M", hl.dsp.exit())
 
 hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
-hl.bind("F9", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-down.sh"))
-hl.bind("F10", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-up.sh"))
-hl.bind("SHIFT + F9", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-down.sh"))
-hl.bind("SHIFT + F10", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-up.sh"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-down.sh"))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-up.sh"))
+hl.bind("XF86MonBrightnessDown ", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-down.sh"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-up.sh"))
 
 hl.bind("Print", hl.dsp.exec_cmd('grim - | wl-copy'))
 hl.bind(

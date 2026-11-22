@@ -88,8 +88,7 @@ with lib;
     networkmanager.enable = true;
     nftables.enable = true;
   };
-
-  time.timeZone = "America/Los_Angeles";
+  services.automatic-timezoned.enable = true;
 
   i18n = {
     defaultLocale = "en_US.UTF-8";
