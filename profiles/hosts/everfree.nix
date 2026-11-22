@@ -33,7 +33,6 @@ with lib;
           crypttabExtraOpts = [ "fido2-device=auto" ];
         };
       };
-      systemd.enable = true;
     };
   };
 

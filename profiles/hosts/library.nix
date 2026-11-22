@@ -30,7 +30,6 @@ with lib;
         crypttabExtraOpts = [ "fido2-device=auto" ];
       };
     };
-    systemd.enable = true;
   };
 
   fileSystems."/boot" = {
@@ -177,7 +176,7 @@ with lib;
 
   virtualisation = {
     containers.enable = true;
-    containers.registries.search = [ "docker.io" ];
+    containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
     podman = {
       enable = true;
       dockerCompat = true;
