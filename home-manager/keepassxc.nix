@@ -5,6 +5,12 @@
     autostart = true;
     settings = {
       FdoSecrets.Enabled = true;
+      GUI = {
+        ShowTrayIcon = true;
+        MinimizeToTray = true;
+        MinimizeOnStartup = true;
+        MinimizeOnClose = true;
+      };
     };
   };
 

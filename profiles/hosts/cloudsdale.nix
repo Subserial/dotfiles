@@ -112,6 +112,7 @@ with lib;
   services.displayManager.gdm = {
     enable = true;
   };
+  services.gnome.gnome-keyring.enable = mkForce false;
 
   xdg = {
     portal = {
@@ -184,7 +185,7 @@ with lib;
 
   environment.systemPackages = with pkgs; [
     vim
-    git
+    gitFull
     wget
     curl
     # requires `exec-once systemctl --user start hyprpolkitagent`

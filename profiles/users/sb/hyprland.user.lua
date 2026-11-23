@@ -54,6 +54,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprsunset")
 	hl.exec_cmd("eww daemon")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
+	hl.exec_cmd("keepassxc --minimized " .. home .. "/.config/keepassxc/Database.kdbx")
 end)
 
 -- user interface

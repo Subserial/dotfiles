@@ -138,6 +138,7 @@
         "hyprsunset"
         "eww daemon"
         "systemctl --user start hyprpolkitagent"
+        "keepassxc --minimized ~/.config/keepassxc/Database.kdbx"
         # "sshfs user@host:/shared ~/Shared -o _netdev,reconnect,identityfile=~/.ssh/sshfs_ed25519"
       ];
       env = [

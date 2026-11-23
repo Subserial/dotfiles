@@ -105,6 +105,7 @@ with lib;
 
     programs.git = {
       enable = true;
+      package = pkgs.gitFull;
       signing.format = null;
       settings = {
         user.name = "Subserial (TWI-01)";
@@ -112,6 +113,10 @@ with lib;
         core.editor = "vim";
         core.autocrlf = "input";
         init.defaultBranch = "main";
+        credential.helper = [
+          "cache --timeout=3600"
+          "libsecret"
+        ];
       };
     };
 

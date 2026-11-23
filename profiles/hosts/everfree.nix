@@ -140,6 +140,7 @@ with lib;
   services.displayManager.gdm = {
     enable = true;
   };
+  services.gnome.gnome-keyring.enable = mkForce false;
 
   xdg = {
     autostart.enable = true;
@@ -213,7 +214,7 @@ with lib;
 
   environment.systemPackages = with pkgs; [
     vim
-    git
+    gitFull
     wget
     curl
     podman-compose

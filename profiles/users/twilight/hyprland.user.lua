@@ -50,6 +50,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprsunset")
 	hl.exec_cmd("eww daemon")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
+	hl.exec_cmd("keepassxc --minimized " .. home .. "/.config/keepassxc/Database.kdbx")
 end)
 
 -- user interface
@@ -103,7 +104,7 @@ hl.config({
 	},
 })
 
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace"})
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Curves & Animations
 hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
@@ -129,7 +130,7 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.config/scripts/volume
 hl.bind("XF86MonBrightnessDown ", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-down.sh"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-up.sh"))
 
-hl.bind("Print", hl.dsp.exec_cmd('grim - | wl-copy'))
+hl.bind("Print", hl.dsp.exec_cmd("grim - | wl-copy"))
 hl.bind(
 	"SHIFT + Print",
 	hl.dsp.exec_cmd('grim -g "$(slurp -w 0 -o)" "' .. home .. '/Screenshots/$(date +%y-%m-%d-%H-%M-%S).png"')
@@ -153,25 +154,31 @@ hl.bind("SHIFT + F11", hl.dsp.window.fullscreen())
 
 -- Workspace binds
 local function is_current_workspace(name)
-  local ws = hl.get_active_workspace()
-  return ws and ws.name and ws.name == name
+	local ws = hl.get_active_workspace()
+	return ws and ws.name and ws.name == name
 end
 
 for i = 0, 9 do
 	local key = tostring(i)
 	local ws = (i == 0) and "10" or tostring(i)
 	hl.bind("SUPER + " .. key, function()
-    if is_current_workspace(ws) then return end
-    hl.dispatch(hl.dsp.focus({ workspace = ws }))
-  end)
+		if is_current_workspace(ws) then
+			return
+		end
+		hl.dispatch(hl.dsp.focus({ workspace = ws }))
+	end)
 	hl.bind("SUPER + SHIFT + " .. key, function()
-    if is_current_workspace(ws) then return end
-    hl.dispatch(hl.dsp.window.move({ workspace = ws }))
-  end)
+		if is_current_workspace(ws) then
+			return
+		end
+		hl.dispatch(hl.dsp.window.move({ workspace = ws }))
+	end)
 	hl.bind("SUPER + CTRL + " .. key, function()
 		hl.dispatch(hl.dsp.workspace.move({ workspace = ws, monitor = "current" }))
-    if is_current_workspace(ws) then return end
-    hl.dispatch(hl.dsp.focus({ workspace = ws }))
+		if is_current_workspace(ws) then
+			return
+		end
+		hl.dispatch(hl.dsp.focus({ workspace = ws }))
 	end)
 end
 
@@ -225,4 +232,3 @@ hl.window_rule({
 	match = { class = ".*" },
 	suppress_event = "maximize",
 })
-

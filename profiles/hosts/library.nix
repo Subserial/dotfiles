@@ -120,6 +120,7 @@ with lib;
   services.displayManager.gdm = {
     enable = true;
   };
+  services.gnome.gnome-keyring.enable = mkForce false;
 
   xdg = {
     autostart.enable = true;
@@ -187,9 +188,12 @@ with lib;
 
   environment.systemPackages = with pkgs; [
     vim
-    git
+    gitFull
     wget
     curl
+    # hypr polkit
+    # requires `exec-once systemctl --user start hyprpolkitagent`
+    hyprpolkitagent
     # Wifi in an emergency
     wirelesstools
     podman-compose
