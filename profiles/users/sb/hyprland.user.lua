@@ -150,7 +150,7 @@ hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + J", hl.dsp.layout("rotatesplit 90"))
 hl.bind("SUPER + P", hl.dsp.window.pseudo())
 hl.bind("SUPER + G", hl.dsp.group.toggle())
-hl.bind("SUPER + H", hl.dsp.group.lock_active("toggle"))
+hl.bind("SUPER + H", hl.dsp.group.lock({ action = "toggle" }))
 hl.bind("ALT + Tab", hl.dsp.group.next())
 hl.bind("SHIFT + F11", hl.dsp.window.fullscreen())
 

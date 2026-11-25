@@ -69,6 +69,7 @@ with lib;
         jq
 
         brightnessctl
+        playerctl
         sshfs
 
         localPackages.pyzo

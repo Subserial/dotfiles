@@ -187,7 +187,7 @@ When a host boots, `sops-nix` looks for the private age key at:
 - **Keep system and user concerns separated**:
   - System-wide hardware and service configs belong in `modules/` or `profiles/hosts/`.
   - User desktop settings, themes, and personal CLI tools belong in `profiles/users/<user>/` and `home-manager/`.
-  - For user `sb`, Hyprland compositor settings live in `profiles/users/sb/hyprland.user.lua` (Lua), rather than in Nix `settings = { ... }`.
+  - For users `sb` and `twilight`, Hyprland compositor settings live in `profiles/users/sb/hyprland.user.lua` (Lua), rather than in Nix `settings = { ... }`.
 - **Maintain purity and conventions**:
   - Use `specialArgs` to pass global dependencies.
   - Ensure any new package derivations added to `./pkgs` are exposed through `pkgs/default.nix`.

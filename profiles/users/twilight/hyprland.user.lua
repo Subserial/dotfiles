@@ -127,6 +127,10 @@ hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-down.sh"))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.config/scripts/volume-up.sh"))
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("XF86MonBrightnessDown ", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-down.sh"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(home .. "/.config/scripts/brightness-up.sh"))
 
@@ -187,8 +191,13 @@ hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Workspace rules
-hl.workspace_rule({ workspace = "1", on_created_empty = terminal })
-hl.workspace_rule({ workspace = "special:scratchpad", on_created_empty = "[float] " .. terminal })
+hl.on("workspace.created", function(ws)
+	if ws.name == "1" and ws.isempty then
+		hl.exec_cmd(terminal, { workspace = ws.name })
+	elseif ws.name == "special:scratchpad" and ws.isempty then
+		hl.exec_cmd(terminal, { float = true, workspace = ws.name })
+	end
+end)
 
 -- Window rules
 hl.window_rule({
