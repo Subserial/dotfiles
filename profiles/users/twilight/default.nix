@@ -31,7 +31,6 @@ with lib;
   home-manager.users.twilight = {
     imports = [
       "${self}/home-manager/keepassxc.nix"
-      "${self}/home-manager/zsh.nix"
       ./hyprland.nix
     ];
 
